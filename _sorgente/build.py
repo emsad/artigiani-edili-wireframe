@@ -62,7 +62,7 @@ def reviews(title="Cosa dicono i clienti su Google", extra=""):
 
 def faq(items, title="Domande frequenti"):
     d = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in items)
-    return f'<section class="sec"><div class="wrap grid g2"><div class="rv"><h2>{title}</h2><p class="lead">Le domande che i clienti fanno più spesso a Mario al telefono.</p>{nR("Ogni risposta qui avrà anche il video di Mario da 20-30 secondi (le 3 domande per servizio).")}</div><div class="faq rv d1">{d}</div></div></section>'
+    return f'<section class="sec"><div class="wrap grid g2"><div class="rv"><h2>{title}</h2><p class="lead">Le domande che i clienti fanno più spesso a Mario al telefono.</p></div><div class="faq rv d1">{d}</div></div></section>'
 
 def steps(items, n5=False):
     li = "".join(f'<li class="rv d{i%4}"><h3>{a}</h3><p class="mut">{b}</p></li>' for i, (a, b) in enumerate(items))
