@@ -22,11 +22,11 @@ def chi2():
     t = "".join(f'<li class="rv"><b>{a}</b><span>{b}</span></li>' for a, b in tl)
     pr = [("Seguo io ogni cantiere", "Dal primo sopralluogo all'ultimo giorno di lavoro: il tuo riferimento sono io."),
           ("Dico quello che serve davvero", "Se basta riparare, non ti propongo di rifare tutto."),
-          ("Rispetto la tua casa", "Proteggiamo mobili e pavimenti, e alla fine puliamo."),
+          ("Rispetto la tua casa", R("Proteggiamo mobili e pavimenti, e alla fine puliamo.")),
           ("Parlo chiaro", "Ti spiego il lavoro con parole semplici, e il prezzo lo sai prima.")]
     return (dhero("Chi è Mario", 'Sono Mario.<br><span class="acc">Da 18 anni</span><br>sistemo case', "Tetti, grondaie e lavori in casa a Udine, Trieste e Gorizia. Quando chiami, rispondo io. Quando lavoriamo a casa tua, ci sono io.",
                   "FOTO DI SFONDO · ritratto di Mario in cantiere, orizzontale, zona scura a sinistra per il testo",
-                  "Mario Campilongo, titolare", "Niente centralini e niente ditte esterne: al telefono, al sopralluogo e in cantiere trovi sempre lui.") +
+                  "Mario Campilongo, titolare", f"{O('Niente centralini')} e niente ditte esterne: al telefono, al sopralluogo e in cantiere trovi sempre lui.") +
             vidsec("Il video", "Ciao, sono Mario.<br>Ti racconto chi sono.", "In un minuto e mezzo: i miei 18 anni di lavoro, dove lavoro e cosa posso fare per casa tua.", "Video principale: chi è Mario, i suoi 18 anni, dove lavora, i tre servizi") +
             f'''<section class="sec soft"><div class="wrap grid g2 bal"><div class="rv vc">{K("La mia storia")}<blockquote class="q">{R("«Frase di Mario sul perché fa questo lavoro.»")}</blockquote>
 <p>{R("Qui va la storia di Mario in 2-3 paragrafi: come ha iniziato, cosa ha imparato in 18 anni, perché ha deciso di mettere il suo nome e la sua faccia su ogni lavoro. Testo da scrivere con i suoi vocali.")}</p>
@@ -92,7 +92,7 @@ def tetti2():
 
 def casa2():
     srv = [("Bagni", "Rifacciamo il bagno da zero o cambiamo solo quello che serve."), ("Pavimenti e piastrelle", "Posa di pavimenti nuovi, dentro e fuori casa."),
-           ("Pittura", "Pareti interne e facciate, con prodotti a basso odore."), ("Cartongesso e controsoffitti", "Pareti, nicchie e controsoffitti su misura."),
+           ("Pittura", f"Pareti interne e facciate, {R('con prodotti a basso odore')}."), ("Cartongesso e controsoffitti", "Pareti, nicchie e controsoffitti su misura."),
            ("Demolizioni", "Togliamo muri, pavimenti e rivestimenti vecchi."), (O("Impianti idraulici ed elettrici"), O("Li facciamo noi o con chi?"))]
     sv = "".join(f'<div class="card sgn rv d{i%3}">{ph("FOTO · lavoro finito: " + html.escape(a if "<" not in a else "impianti"), "4/3", "miss")}<span class="sn">0{i+1}</span><h3>{a}</h3><p class="mut">{b}</p></div>' for i, (a, b) in enumerate(srv))
     key = [("Un solo referente", "Ti segue Mario. Muratori, piastrellisti e pittori li coordiniamo noi."), ("La nostra squadra", "Lavori fatti dalla nostra squadra, non da ditte prese al momento."),
@@ -144,7 +144,7 @@ CITY2 = {
                ("Acqua in casa dopo i temporali", "I temporali forti spostano i coppi. L'acqua entra piano piano e te ne accorgi quando vedi la macchia sul soffitto."),
                ("Neve e gelo in collina", "Il peso della neve e il gelo rompono i coppi e piegano le grondaie."),
                ("Muri umidi nelle case vecchie", "Muffa e intonaco che si stacca: spesso la colpa è l'acqua che non scarica bene.")],
-        img="FOTO · grondaia piena o coppi rotti dopo un temporale (anche foto stock)",
+        img="FOTO · grondaia piena o coppi rotti dopo un temporale (foto vera, da scattare)",
         local_t="Conosciamo le case<br>del Friuli.",
         local="Lavoriamo a Udine città e nei paesi della provincia: case in centro, villette, case di campagna. Abbiamo già sistemato il tetto di Giuliana a Pocenia, e lei lo racconta in video.",
         faq=[("Lavorate anche nelle case di campagna?", R("Sì, anche case vecchie e rustici. Vengo a vedere e ti dico cosa serve.")),
@@ -157,7 +157,7 @@ CITY2 = {
                ("Grondaie staccate dal vento", "Il vento tira le grondaie e piega le staffe. Se non le sistemi subito, si staccano del tutto."),
                ("Salsedine vicino al mare", "L'aria di mare rovina più in fretta grondaie, staffe e lamiere."),
                ("Tetti alti in centro", "Palazzi alti e strade strette: serve chi sa lavorare in sicurezza, con la linea vita.")],
-        img="FOTO · tetto di Trieste con coppi spostati, o grondaia staccata (anche foto stock)",
+        img="FOTO · tetto di Trieste con coppi spostati, o grondaia staccata (foto vera, da scattare)",
         local_t="Conosciamo le case<br>di Trieste.",
         local="Trieste ha case diverse da tutte le altre: palazzi vecchi in centro, case sul Carso, villette vicino al mare. Ogni casa ha i suoi problemi, e noi sappiamo come sistemarli.",
         faq=[("Lavorate anche nei condomini del centro?", R("Sì. Se serve, parliamo noi con l'amministratore del condominio.")),
@@ -202,12 +202,12 @@ def city2(key):
 def contatti2():
     cards = [("Chiama Mario", TEL, TELH, "Rispondo io."), ("Scrivi su WhatsApp", O("numero da confermare"), WA, "Puoi mandarmi anche le foto del problema."), ("Email", R("info@dominio-nuovo.it"), "#", "Se preferisci scrivere con calma.")]
     cc = "".join(f'<a class="card sgn rv d{i}" href="{h}" style="text-decoration:none"><div class="ico">ICONA</div><span class="sn">0{i+1}</span><h3>{a}</h3><p style="font-size:22px;font-weight:700">{b}</p><p class="mut">{c}</p></a>' for i, (a, b, h, c) in enumerate(cards))
-    return (dhero("Contatti", 'Parla<br><span class="acc">direttamente</span><br>con Mario', "Niente centralino. Chiamami, scrivimi su WhatsApp o compila il modulo: ti richiamo io.",
+    return (dhero("Contatti", 'Parla<br><span class="acc">direttamente</span><br>con Mario', f"{O('Niente centralino.')} Chiamami, scrivimi su WhatsApp o compila il modulo: ti richiamo io.",
                   "FOTO DI SFONDO · Mario al telefono in cantiere, orizzontale",
                   f"Chiama {TEL}", "Al telefono rispondo io. Se sono sul tetto, ti richiamo appena scendo.", (O("24 ore"), "per richiamarti"), f'<a class="btn p" href="{TELH}">Chiama Mario</a>') +
             f'<section class="sec"><div class="wrap"><div class="head rv hsplit"><div>{K("Come preferisci")}<h2 style="margin:0">Tre modi per<br>parlare con Mario</h2></div><p class="lead">Scegli quello più comodo per te. Rispondo sempre io.</p></div><div class="grid g3">{cc}</div></div></section>' +
             formb("Chiedi un preventivo senza impegno", soft=True) +
-            f'''<section class="sec"><div class="wrap grid g2 bal"><div class="rv vc">{K("Dove siamo")}<h2>Sede a Trieste,<br>lavoriamo in tre province.</h2><p>{O("Sede: Trieste, indirizzo da scegliere (Via della Cereria 12 o Via del Vetro 21)")}</p><p>{R("Orari: lunedì–venerdì 8–18, sabato 8–12")}</p><p>Lavoriamo nelle province di Udine, Trieste e Gorizia.</p></div>
+            f'''<section class="sec"><div class="wrap grid g2 bal"><div class="rv vc">{K("Dove siamo")}<h2>Sede a Trieste,<br>lavoriamo in tre province.</h2><p>{O("Sede: Trieste, indirizzo da scegliere (Via della Cereria 12 o Via del Veltro 21)")}</p><p>{R("Orari: lunedì–venerdì 8–18, sabato 8–12")}</p><p>Lavoriamo nelle province di Udine, Trieste e Gorizia.</p></div>
 <div class="rv d1 fill">{ph("MAPPA · sede e zone servite", "auto")}</div></div></section>''')
 
 def grazie2():

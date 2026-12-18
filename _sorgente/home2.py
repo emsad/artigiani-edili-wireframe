@@ -12,7 +12,7 @@ def tabs_block():
          ["Demolizione e smaltimento", "Piastrelle, sanitari e doccia", O("Impianto idraulico")], "ristrutturazioni.html", ph("FOTO · bagno rifatto", "16/9", "miss"), None),
         ("pavimenti", "Pavimenti", "Pavimenti rovinati o da cambiare?", "Posiamo pavimenti e piastrelle nuovi, dentro e fuori casa, con il fondo ben livellato.",
          ["Rimozione del vecchio pavimento", "Livellamento del fondo", "Posa e finiture"], "ristrutturazioni.html", ph("FOTO · pavimento posato", "16/9", "miss"), None),
-        ("pittura", "Pittura", "Pareti macchiate o facciata scolorita?", "Pitturiamo interni e facciate con prodotti a basso odore. Alla fine la stanza è pulita e pronta.",
+        ("pittura", "Pittura", "Pareti macchiate o facciata scolorita?", f"Pitturiamo interni e facciate {R('con prodotti a basso odore')}. Alla fine la stanza è pulita e pronta.",
          ["Pareti interne", "Facciate esterne", "Protezione di mobili e pavimenti"], "ristrutturazioni.html", ph("FOTO · parete o facciata pitturata", "16/9", "miss"), None),
         ("cartongesso", "Cartongesso", "Ti serve una parete o un controsoffitto?", "Pareti, nicchie e controsoffitti in cartongesso su misura, fatti nei tempi previsti.",
          ["Pareti divisorie", "Controsoffitti", "Nicchie e mobili su misura"], "ristrutturazioni.html", ph("FOTO · controsoffitto finito", "16/9", "miss"), ("Alessandra", "recensione Google", "rev")),
@@ -42,7 +42,7 @@ def home2():
 <div class="avs">{av}<span><b>17 clienti</b><br>raccontano il lavoro in video</span></div>
 <p class="lead">Da 18 anni lavoro nelle case del Friuli Venezia Giulia. Vengo a vedere, ti dico cosa serve e quanto costa. Poi il lavoro lo seguo io, dall'inizio alla fine.</p><div class="ctas hcta"><a class="btn w" href="{TELH}">Chiama Mario · {TEL}</a><a class="btn o" href="{WA}">Scrivi su WhatsApp</a></div></div></div>
 <div class="wrap hw"><div class="hcard rv d2"><div class="hrow"><a class="btn p" href="#modulo">Chiedi un preventivo</a><div class="yrs"><b>18 anni</b><span>di lavoro</span></div></div>
-<h3>Li fa Mario, con la sua squadra</h3><p class="mut small">Niente centralini e niente ditte esterne: al telefono, al sopralluogo e in cantiere trovi sempre lui.</p></div></div></section>'''
+<h3>Li fa Mario, con la sua squadra</h3><p class="mut small">{O("Niente centralini")} e niente ditte esterne: al telefono, al sopralluogo e in cantiere trovi sempre lui.</p></div></div></section>'''
     about = f'''<section class="sec"><div class="wrap grid g2 bal"><div class="rv vc"><p class="kicker"><i class="tri"></i>Chi è Mario</p><h2>Ciao, sono Mario.<br>Rispondo io.</h2>
 <p class="lead">In un minuto ti racconto chi sono, dove lavoro e cosa posso fare per casa tua.</p>
 <div class="bignum"><b data-count="18">18</b><span>anni di lavoro<br>nelle vostre case</span></div><a class="btn s" href="chi-e-mario.html">Conosci Mario</a></div>

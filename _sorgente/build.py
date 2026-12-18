@@ -45,17 +45,19 @@ def rev(text, name, place=""):
 def revmiss():
     return f'<div class="rev miss"><p class="st">★★★★★</p><p>Recensione Google da importare dalla scheda di Mario</p><p class="nm">Nome · paese</p></div>'
 
-REAL = [
-    rev("Avevo un'infiltrazione di acqua in camera da letto. Sono venuti in poco tempo e hanno sistemato il tetto. Personale competente e gentile.", "Angelo"),
-    rev("La controsoffittatura è stata eseguita a regola d'arte nei tempi previsti. Ottimi professionisti.", "Alessandra"),
-    rev("Nonostante il lavoro sia stato fatto in inverno, in un periodo piovoso, in casa non è entrata acqua. Lavoro fatto a regola d'arte.", "Luca"),
+REAL = [  # testi copiati alla lettera dalle schede Google (controllo del 18/12/2026)
+    rev("Avevo un' infiltrazione di acqua in camera da letto, ho cercato in internet e ho trovato questa società, venuti in poco tempo, velocemente hanno sistemato il tetto. Personale competente e gentile, veloce e ottima qualità/prezzo. La consiglio.", "Angelo"),
+    rev("La controsoffittatura e' stata eseguita a regola d'arte nei tempi previsti. Ottimi professionisti.", "Alessandra"),
+    rev("[…] nonostante sia stato fatto in inverno e in un periodo piovoso l’interno dell’abitazione non ha avuto nessuna infiltrazione d’acqua e il lavoro e’ stato fatto a regola d’arte. […]", "Luca", "Jesolo"),
+    rev("Da quando gli ho chiamati, sono stati veloci sia nel rispondermi che nella manutenzione delle grondaie, risolvendo il problema in pochi giorni. Consiglio assolutamente.", "Fabio"),
+    rev("Ho richiesto servizio di pulizia grondaie. Grande professionalità, puntualità e qualità in tutte le fasi.", "Corrado"),
 ]
 
 def reviews(title="Cosa dicono i clienti su Google", extra=""):
-    items = REAL + [revmiss()] * 4
+    items = REAL
     tr = "".join(items) * 2
     return (f'<section class="sec soft"><div class="wrap"><div class="head rv"><h2>{title}</h2>'
-            f'<p class="lead">Recensioni vere, lasciate su Google da chi ha chiamato Mario. {R("Media stelle e numero di recensioni: da prendere dalla scheda Google.")}</p>{extra}</div></div>'
+            f'<p class="lead">Recensioni vere, lasciate su Google da chi ha chiamato Mario. </p>{nR("Oggi le recensioni Google sono 6, tutte a 5 stelle, divise su 3 schede vecchie (Lavorazioni Edili, Salva Tetto, Salva Grondaie). La scheda Artigiani Edili non esiste ancora: va creata e le recensioni vanno riportate lì.")}{extra}</div></div>'
             f'<div class="marq"><div class="mtr">{tr}</div></div></section>')
 
 def faq(items, title="Domande frequenti"):
@@ -175,18 +177,22 @@ def darknums(kicker, title, items, img, btn=("Chiedi un preventivo", "#modulo"))
 <ol class="nums">{li}</ol><a class="btn w rv" href="{btn[1]}">{btn[0]}</a></div>
 <div class="dimg rv d1">{ph(img, "auto", "miss")}</div></div></section>'''
 
-QUOTES = [("Avevo un'infiltrazione di acqua in camera da letto. Sono venuti in poco tempo e hanno sistemato il tetto. Personale competente e gentile.", "Angelo", "Riparazione tetto"),
-          ("La controsoffittatura è stata eseguita a regola d'arte nei tempi previsti. Ottimi professionisti.", "Alessandra", "Controsoffitto"),
-          ("Nonostante il lavoro sia stato fatto in inverno, in un periodo piovoso, in casa non è entrata acqua. Lavoro fatto a regola d'arte.", "Luca", "Rifacimento tetto")]
+QUOTES = [  # alla lettera dalle schede Google (18/12/2026)
+    ("Avevo un' infiltrazione di acqua in camera da letto, ho cercato in internet e ho trovato questa società, venuti in poco tempo, velocemente hanno sistemato il tetto. Personale competente e gentile, veloce e ottima qualità/prezzo.", "Angelo", "Tetto"),
+    ("Da quando gli ho chiamati, sono stati veloci sia nel rispondermi che nella manutenzione delle grondaie, risolvendo il problema in pochi giorni.", "Fabio", "Grondaie"),
+    ("La controsoffittatura e' stata eseguita a regola d'arte nei tempi previsti. Ottimi professionisti.", "Alessandra", "Controsoffitto"),
+    ("[…] nonostante sia stato fatto in inverno e in un periodo piovoso l’interno dell’abitazione non ha avuto nessuna infiltrazione d’acqua e il lavoro e’ stato fatto a regola d’arte.", "Luca", "Tetto · Jesolo"),
+    ("Ho richiesto servizio di pulizia grondaie. Grande professionalità, puntualità e qualità in tutte le fasi.", "Corrado", "Pulizia grondaie"),
+]
 
 def testi(title="Cosa dicono<br>di Mario"):
     qs = "".join(f'<figure class="qslide"{"" if i==0 else " hidden"}><div class="qav ph ok"></div><blockquote>«{q}»</blockquote><figcaption><b>{n}</b><span class="mut small">{j} · Google</span></figcaption></figure>' for i, (q, n, j) in enumerate(QUOTES))
-    return f'''<section class="sec soft"><div class="wrap grid g2 bal"><div class="rcard rv">{K("Recensioni")}<h2>{title}</h2><p class="mut">{R("Media 4,9 su XX recensioni Google")}</p><p class="st" style="font-size:22px">★★★★★</p><a class="btn p" href="lavori-e-recensioni.html">Leggi tutte le recensioni</a></div>
+    return f'''<section class="sec soft"><div class="wrap grid g2 bal"><div class="rcard rv">{K("Recensioni")}<h2>{title}</h2>{nR("Oggi le recensioni Google sono 6, tutte a 5 stelle, divise su 3 schede vecchie (Lavorazioni Edili, Salva Tetto, Salva Grondaie). La scheda Artigiani Edili non esiste ancora: va creata e le recensioni vanno riportate lì.")}<p class="st" style="font-size:22px">★★★★★</p><a class="btn p" href="lavori-e-recensioni.html">Leggi tutte le recensioni</a></div>
 <div class="qs rv d1 vc"><span class="qmark">“</span>{qs}<div class="navs"><button data-qprev aria-label="Recensione precedente">←</button><button data-qnext aria-label="Recensione successiva">→</button></div></div></div></section>'''
 
 def zonemap(title="Siamo della tua zona.", lead="Lavoriamo nelle province di Udine, Trieste e Gorizia. Arriviamo prima per il sopralluogo e, se serve, torniamo a controllare il lavoro.", here=None):
     nodes = [("Udine", "udine", 24, 30, "Città e provincia"), ("Gorizia", "gorizia", 76, 30, "Isontino e Monfalcone"), ("Trieste", "trieste", 50, 74, "Città e Carso")]
-    nd = "".join(f'<a class="cnode rv d{i}{" here" if k==here else ""}" href="impresa-edile-{k}.html" style="left:{x}%;top:{y}%"><span class="ring"></span><span class="ring r2"></span><span class="cimg"><span>FOTO · scorcio di {n}<br>(anche foto stock)</span></span><span class="clab"><b>{n}</b><small>{t}</small></span></a>' for i, (n, k, x, y, t) in enumerate(nodes))
+    nd = "".join(f'<a class="cnode rv d{i}{" here" if k==here else ""}" href="impresa-edile-{k}.html" style="left:{x}%;top:{y}%"><span class="ring"></span><span class="ring r2"></span><span class="cimg"><span>FOTO · scorcio di {n}<br>(foto vera, da scattare)</span></span><span class="clab"><b>{n}</b><small>{t}</small></span></a>' for i, (n, k, x, y, t) in enumerate(nodes))
     sats = [(R("Cormons"), 50, 14), ("Gradisca d'Isonzo", 50, 47), ("Pocenia", 12, 68), (R("Cervignano"), 88, 68)]
     st = "".join(f'<span class="sat" style="left:{x}%;top:{y}%;animation-delay:-{i*0.5}s"><i></i>{n}</span>' for i, (n, x, y) in enumerate(sats))
     return f'''<section class="sec dark" style="overflow:hidden"><div class="wrap grid g2 ac zwrap"><div class="rv">{K("Dove lavoriamo")}<h2>{title}</h2>
@@ -483,7 +489,7 @@ def contatti():
 <p class="lead">Niente centralino. Chiamami, scrivimi su WhatsApp o compila il modulo: ti richiamo io.</p></div><div class="grid g3" style="margin-top:36px">{cc}</div></div></section>''' +
             form("Chiedi un preventivo senza impegno") +
             f'''<section class="sec"><div class="wrap grid g2"><div class="rv"><h2>Cosa succede dopo</h2>{steps([("Ti richiamo", O("Entro 24 ore, per capire cosa ti serve.")), ("Vengo a vedere", R("Sopralluogo gratuito, nel giorno che preferisci.")), ("Ricevi il preventivo", "Chiaro, con tutto dentro.")])}</div>
-<div class="rv d1"><h2>Dove siamo</h2><p>{O("Sede: Trieste, indirizzo da scegliere (Via della Cereria 12 o Via del Vetro 21)")}</p><p>{R("Orari: lunedì–venerdì 8–18, sabato 8–12")}</p><p>Lavoriamo nelle province di Udine, Trieste e Gorizia.</p>{ph("MAPPA · sede e zone servite", "16/10")}</div></div></section>''')
+<div class="rv d1"><h2>Dove siamo</h2><p>{O("Sede: Trieste, indirizzo da scegliere (Via della Cereria 12 o Via del Veltro 21)")}</p><p>{R("Orari: lunedì–venerdì 8–18, sabato 8–12")}</p><p>Lavoriamo nelle province di Udine, Trieste e Gorizia.</p>{ph("MAPPA · sede e zone servite", "16/10")}</div></div></section>''')
 
 @page("grazie.html", "Grazie | Artigiani Edili · Mario Campilongo", "Richiesta inviata a Mario Campilongo.")
 def grazie():
