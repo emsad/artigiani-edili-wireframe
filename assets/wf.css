@@ -519,3 +519,9 @@ h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.02em;line-height:1.05}
 @media(max-width:900px){.dhero,.dhero.straddle{min-height:900px}}
 .top .bar>.btn{margin-left:auto}
 .cband{background:#fff}
+/* Tab home: prima/dopo grande sopra, iPhone piccolo con la videotestimonianza (18/12) */
+.tba .ba{aspect-ratio:16/9}
+.tba .ba-cap{display:none}
+.tcard.tph{background:none;border:0;padding:0;box-shadow:none}
+.tcard.tph .phone{width:150px}
+@media(max-width:900px){.tcard.tph .phone{width:120px}}

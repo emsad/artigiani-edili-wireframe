@@ -24,7 +24,8 @@ def tabs_block():
         if cli and cli[2] == "rev":
             side = f'<div class="tcard"><p class="st">★★★★★</p><p>«La controsoffittatura è stata eseguita a regola d\'arte nei tempi previsti.»</p><p class="nm">Alessandra · Google</p></div>'
         elif cli:
-            side = f'<div class="tcard">{ph("FOTO PRIMA/DOPO · " + cli[0], "4/3", "ok")}<p class="nm" style="margin-top:10px">{cli[0]}<br><span class="mut small">{cli[1]}</span></p><p class="st">★★★★★</p></div>'
+            side = f'<div class="tcard tph">{phone(cli[0], cli[1], lab)}</div>'
+            img = f'<div class="tba">{ba(cli[0], cli[1], lab)}</div>'
         else:
             side = f'<div class="tcard">{ph("FOTO PRIMA/DOPO · cliente", "4/3", "miss")}<p class="nm hyp" style="margin-top:10px">Cliente · paese</p></div>'
         pans += f'''<div role="tabpanel" id="tp-{k}" aria-labelledby="tb-{k}" class="tpan"{"" if i==1 else " hidden"}>{img}
